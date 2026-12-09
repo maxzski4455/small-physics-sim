@@ -6,16 +6,18 @@
 
 #include"modules/Euler.h"
 #include"modules/simulator.h"
+#include"modules/system.h"
 #include"modules/test_system.h"
 
 #include<state.h>
 
 int main(void){
 	int n, d, k;
-	double t, h;
+	double t_0, t_final, h;
 	n = 1;
 	d = 2;
-	t = 10;
+	t_0 = 0;
+	t_final = 10;
 
 	Eigen::MatrixXd exact_solution(2*d*n,1), error_state(2*d*n,1);
 	exact_solution << 0, -490.5, 0, -98.1; 
@@ -37,7 +39,7 @@ int main(void){
 	
 
 	Test_System<double> sys(n, d); // Uniform Gravity
-	State<double> state(n, d); // Initialize state
+	State<double> state(n, d, t_0); // Initialize state
 
 	state.get_mutuable_state() <<  0, 0,   
             					   0, 0; 	
@@ -48,10 +50,10 @@ int main(void){
 	// 							   0.0, 10.0;	//vy
 
 
-	Simulator<double> sim(sys, std::make_unique<Euler<double>>(), state, state.get_time(), h);
+	Simulator<double> sim(sys, std::make_unique<Euler<double>>(), state);
 
 
-	sim.run_sim(t);
+	sim.run_sim(t_0, t_final, h);
 
 	std::cout << std::right;
 	std::cout << std::fixed  << std::setprecision(5);
@@ -62,10 +64,10 @@ int main(void){
 	std::cout << std::scientific;
 	for(int i = 0; i < k; i++)
 	{
-		Simulator<double> sim(sys, std::make_unique<Euler<double>>(), state, state.get_time(), h);
+		Simulator<double> sim(sys, std::make_unique<Euler<double>>(), state);
 
 		start = std::chrono::steady_clock::now();
-		sim.run_sim(t);
+		sim.run_sim(t_0, t_final, h);
 		duration = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
 
 		error_state = (sim.get_state() - exact_solution).cwiseAbs();	
