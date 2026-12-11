@@ -6,27 +6,27 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Define your executable in the app folder
+find_package(Eigen3 REQUIRED NO_MODULE)
+
+# Test simulation exectuable
 add_executable(
     sim 
     src/main.cpp 
 )
-
 # Target directories
-target_include_directories(
-    sim PRIVATE src/modules
-    /usr/local/include 
+target_include_directories(sim PRIVATE src/modules)
+# Link necessary libraries
+target_link_libraries(sim PRIVATE Eigen3::Eigen)
+
+
+# Spring example executable
+add_executable(
+    simple_spring_example
+    src/examples/simple_spring_example.cpp
 )
 
-target_link_directories(sim PRIVATE /usr/local/lib)
+target_include_directories(simple_spring_example PRIVATE src/modules)
 
-find_package(Eigen3 REQUIRED NO_MODULE)
+target_link_libraries(simple_spring_example PRIVATE Eigen3::Eigen )
 
-target_link_libraries(sim PRIVATE
-    Eigen3::Eigen
-    "-framework CoreVideo"
-    "-framework IOKit"
-    "-framework Cocoa"
-    "-framework GLUT"
-    "-framework OpenGL"
-)
+
