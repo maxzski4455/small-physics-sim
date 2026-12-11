@@ -9,7 +9,7 @@
 
 /*
     A simple spring system that oscilates on a single axis with a exact solution
-    of x(t) = Acos(omega)t + phi. The quantities of interest are below.
+    of x(t) = A*cos(omega*t + phi). The quantities of interest are below.
 
     - Kinamatics
     x     ~ Displacement
@@ -24,8 +24,8 @@
 
     - Energy
     K ~ Kinetic Energy = (1/2)*m*v^2
-    U ~ Potential Energy = (1/2)*k*A^2
-    T ~ Total Energy = K + U
+    U ~ Potential Energy = (1/2)*k*x^2
+    T ~ Total Energy = K + U = (1/2)*k*A^2 
 
     The state of this system will look like <x(t), v(t)>^T. 
     The derivative of the system will be <v(t), a(t)>^T.
@@ -50,6 +50,10 @@ template<typename T>
 class Simple_1D_Spring final : public System<T>
 {
 private:
+    /*
+    Maybe instead of having so many memeber variables I should instead just
+    save the initial quantities somewhere once. 
+    */
     T x_0_;
     T v_0_;
     T k_;
@@ -57,6 +61,9 @@ private:
     T omega_;
     T A_;
     T phi_;
+    T K_;
+    T U_;
+    T T_;
 
 public:
     Simple_1D_Spring(T x_0, T v_0, T k, T m)
@@ -66,16 +73,25 @@ public:
         , k_(k)
         , m_(m)
         {
-            omega_ = std::sqrt(k_/v_0_);
-            A_ = std::sqrt(x_0*x_0 + (v_0/omega)*(v_0/omega));
-            phi_ = std::atan2(-v_0/omega, x_0);
+            omega_ = std::sqrt(k_/m_);
+            A_ = std::sqrt(x_0*x_0 + (v_0/omega_)*(v_0/omega_));
+            phi_ = std::atan2(-v_0/omega_, x_0);
+            K_ = static_cast<T>(0.5) * m_ * v_0_ * v_0_;
+            U_ = static_cast<T>(0.5) * k_ * x_0_*x_0_;
+            T_ = K_ + U_;
         }
     
     void time_derivative(
-        T t,
-        VectorX<T>& x,
+        double t,
+        const VectorX<T>& x,
         VectorX<T>* xdot) const override
     {
-
+        /*
+        We only have 1 object and 1 dimension so the positional quantitiy
+        should be in the first index and the velocity quantity should be in the
+        second index.
+        */
+        (*xdot)(0) = x(1);
+        (*xdot)(1) = -1 * (k_/m_) * x(0);
     }
 };
