@@ -50,20 +50,10 @@ template<typename T>
 class Simple_1D_Spring final : public System<T>
 {
 private:
-    /*
-    Maybe instead of having so many memeber variables I should instead just
-    save the initial quantities somewhere once. 
-    */
     T x_0_;
     T v_0_;
     T k_;
     T m_;
-    T omega_;
-    T A_;
-    T phi_;
-    T K_;
-    T U_;
-    T T_;
 
 public:
     Simple_1D_Spring(T x_0, T v_0, T k, T m)
@@ -73,12 +63,6 @@ public:
         , k_(k)
         , m_(m)
         {
-            omega_ = std::sqrt(k_/m_);
-            A_ = std::sqrt(x_0*x_0 + (v_0/omega_)*(v_0/omega_));
-            phi_ = std::atan2(-v_0/omega_, x_0);
-            K_ = static_cast<T>(0.5) * m_ * v_0_ * v_0_;
-            U_ = static_cast<T>(0.5) * k_ * x_0_*x_0_;
-            T_ = K_ + U_;
         }
     
     void time_derivative(
@@ -98,7 +82,7 @@ public:
     /*
     A function that returns the approximated kenetic energy of the system 
     */
-    double compute_kinetic_energy(const VectorX<T>& x)
+    T compute_kinetic_energy(const VectorX<T>& x) const
     {
             return 0.5 * (m_ * x(1)*x(1));
     }
@@ -106,7 +90,7 @@ public:
     /*
     A function that returns the approximated kenetic energy of the system 
     */
-    double compute_potential_energy(const VectorX<T>& x)
+    T compute_potential_energy(const VectorX<T>& x) const
     {
             return 0.5 * (k_ * x(0)*x(0));
     }
@@ -115,22 +99,26 @@ public:
     A function that returns the approximated total energy of the system at a 
     given time. 
     */
-    double compute_total_energy(const VectorX<T>& x)
+    T compute_total_energy(const VectorX<T>& x) const
     {
-        return (
-            0.5 * (
-               k_ * x(0)*x(0) + m_ * x(1)*x(1)
-            )
-        );
+        return compute_kinetic_energy(x) + compute_potential_energy(x);
     }
 
     /*
     A function that returns the exact total energy of the system. 
     */
-    double exact_total_energy(const VectorX<T>& x)
+    T exact_total_energy() const
     {
         return (
             0.5 * k_ * (x_0_*x_0_ + v_0_*v_0_* m_ / k_)
         );
+    }
+
+    /*
+    A function that returns the absolute error in the energy approximation 
+    */
+    T total_energy_error(const VectorX<T>& x) const
+    {
+        return std::abs(exact_total_energy() - compute_total_energy(x));
     }
 };
