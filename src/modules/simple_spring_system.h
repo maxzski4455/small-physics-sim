@@ -94,4 +94,43 @@ public:
         (*xdot)(0) = x(1);
         (*xdot)(1) = -1 * (k_/m_) * x(0);
     }
+
+    /*
+    A function that returns the approximated kenetic energy of the system 
+    */
+    double compute_kinetic_energy(const VectorX<T>& x)
+    {
+            return 0.5 * (m_ * x(1)*x(1));
+    }
+
+    /*
+    A function that returns the approximated kenetic energy of the system 
+    */
+    double compute_potential_energy(const VectorX<T>& x)
+    {
+            return 0.5 * (k_ * x(0)*x(0));
+    }
+
+    /*
+    A function that returns the approximated total energy of the system at a 
+    given time. 
+    */
+    double compute_total_energy(const VectorX<T>& x)
+    {
+        return (
+            0.5 * (
+               k_ * x(0)*x(0) + m_ * x(1)*x(1)
+            )
+        );
+    }
+
+    /*
+    A function that returns the exact total energy of the system. 
+    */
+    double exact_total_energy(const VectorX<T>& x)
+    {
+        return (
+            0.5 * k_ * (x_0_*x_0_ + v_0_*v_0_* m_ / k_)
+        );
+    }
 };
