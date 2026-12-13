@@ -18,6 +18,10 @@ target_include_directories(sim PRIVATE src/modules)
 # Link necessary libraries
 target_link_libraries(sim PRIVATE Eigen3::Eigen)
 
+# For configs
+include(FetchContent)
+FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
+FetchContent_MakeAvailable(json)
 
 # Spring example executable
 add_executable(
@@ -27,6 +31,9 @@ add_executable(
 
 target_include_directories(simple_spring_example PRIVATE src/modules)
 
-target_link_libraries(simple_spring_example PRIVATE Eigen3::Eigen )
+target_link_libraries(
+    simple_spring_example PRIVATE Eigen3::Eigen
+    nlohmann_json::nlohmann_json
+)
 
 
