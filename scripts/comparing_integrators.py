@@ -22,7 +22,7 @@ def main():
             )
         )
     
-    # The config_path will a path the the config for the simulation
+    # The config_path will be the base config for the simulation
     parser.add_argument(
           "config_path",
           type=Path,
