@@ -71,8 +71,8 @@ def main():
                 config_path.write_text(json.dumps(config, indent=2))
 
                 print(f"Running simulation with:\n")
-                print(f"\t Integrator: {config["integrator"]}\n")
-                print(f"\t h: {config["h"]}\n")
+                print(f"\t Integrator: {config['integrator']}\n")
+                print(f"\t h: {config['h']}\n")
                 # Feed the config to the program and run the simulation 
                 subprocess.run(
                     [SIMULATION_EXE, config_path],
