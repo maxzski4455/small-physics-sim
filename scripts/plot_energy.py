@@ -33,13 +33,13 @@ for simulation in simulations:
     data = simulation["data"]
     # Simulated energy calculations
     data['E'] = (
-        0.5 * 5.0 * data.v**2 + 0.5 * 10.0 * data.x**2
+        0.5 * config["system"]["m"] * data.v**2 + 0.5 * config["k"] * data.x**2
     )
 
     # Exact energy
     exact_energy = (
-        0.5 * 5.0 * data.v.iloc[0]**2 + 
-        0.5 * 10.0 * data.x.iloc[0]**2
+        0.5 * config["system"]["m"] * data.v.iloc[0]**2 + 
+        0.5 * config["system"]["k"] * data.x.iloc[0]**2
     ) 
 
     ax.plot(data.t, data.E, label=config["integrator"])
