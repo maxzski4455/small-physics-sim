@@ -44,12 +44,11 @@ for simulation in simulations:
 
     ax.plot(data.t, data.E, label=config["integrator"])
 
-
 ax.axhline(exact_energy, linestyle="--", color='green', label="Exact")
 ax.set_xlabel("Time (s)")
 ax.set_ylabel("Total Energy (J)")
 ax.legend()
 
-fig.savefig("test.png")
+fig.savefig("Comparing_Simulated_Energy.png")
 
 plt.show()
