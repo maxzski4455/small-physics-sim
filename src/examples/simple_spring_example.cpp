@@ -10,7 +10,8 @@
 #include"state.h"
 #include"simulator.h"
 #include"Euler.h"
-#include"semi_implicit_euler.h"
+#include"Semi_Implicit_Euler.h"
+#include"Rk4.h"
 
 
 
@@ -75,6 +76,10 @@ int main(int argc, char* argv[])
     else if(config["integrator"] == "semi_implicit_euler")
     {
         integrator = std::make_unique<Semi_Implicit_Euler<double>>();
+    }
+    else if(config["integrator"] == "rk4")
+    {
+        integrator = std::make_unique<Rk4<double>>();
     }
     /*
     Simulator
