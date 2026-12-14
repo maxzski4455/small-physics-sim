@@ -67,9 +67,25 @@ void Simulator<T>::run_sim(
     */
     number_of_steps_ = std::llround(t_final_ / h);
 
-    // Initial row.
-    *state_file << state_.get_time() << ',' << this->get_state()(0); 
-    *state_file << ',' << this->get_state()(1) << '\n';
+    /*
+        If I ever want to write a different system to a csv i'll need a way to
+        write it without accessing the state using it's indices. I feel like I might
+        be able to just use Eigen to do this. I will always want to record the time
+        and then the whole state.
+    */
+    // Formatting
+    const Eigen::IOFormat csv_row(
+        Eigen::FullPrecision,
+        Eigen::DontAlignCols, ",", ",");
+
+    // Function to write the state at a given time.
+    auto write_row = [&]() {
+    *state_file << state_.get_time() << ','
+                << this->get_state().transpose().format(csv_row) << '\n';
+    };
+
+    // Initial Row
+    write_row();
 
     for(long long k = 0; k < number_of_steps_; k++)
     {
@@ -77,9 +93,7 @@ void Simulator<T>::run_sim(
         ++step_count_;
 
         state_.set_time(t_0_ + h_ * step_count_); 
-
-        *state_file << state_.get_time() << ',' << this->get_state()(0); 
-        *state_file << ',' << this->get_state()(1) << '\n';
+        write_row();
     }
 }
 
