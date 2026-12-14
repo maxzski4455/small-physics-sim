@@ -53,6 +53,9 @@ void Simulator<T>::run_sim(
     {
         throw std::runtime_error("File is not opened.");
     }
+    // Number of digits after decimal
+    *state_file << std::setprecision(17);
+
     this->t_0_ = t_0;
     this->t_final_ = t_final;
     this->h_ = h;
@@ -69,7 +72,6 @@ void Simulator<T>::run_sim(
         integrator_->step(sys_, state_.get_time(), h_, state_.get_state_pointer());
         ++step_count_;
         
-
         *state_file << state_.get_time() << ',' << this->get_state()(0); 
         *state_file << ',' << this->get_state()(1) << '\n';
 
