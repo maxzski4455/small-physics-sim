@@ -10,7 +10,7 @@ Loop over 3 integrators with the same simulation and compare the error.
 I want to store the results in the 
 """
 
-PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent.parent
+PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent
 SIMULATION_EXE = PROJECT_DIRECTORY / "build/simple_spring_example"
 
 INTEGRATORS = ["euler", "semi_implicit_euler", "rk4"]
@@ -24,17 +24,25 @@ def main():
     
     # The config_path will be the base config for the simulation
     parser.add_argument(
-          "config_path",
-          type=Path,
-          help="base config, e.g. configs/simple_spring_config.json"
-          )
+        "config_path",
+        type=Path,
+        help="base config, e.g. configs/simple_spring_config.json"
+    )
+    # Number of times to half the step size
+    parser.add_argument(
+        "--number_of_times_to_half",
+        type=int,
+        default=0,
+        help="Number of times to half h after running the base config"
+    )
 
     args = parser.parse_args()
 
     base_config = json.loads(
         args.config_path.read_text()
     )
-
+    print(f"Running simulation with:\n")
+    print(f"\t Integrator: {config["integrator"]}\n")
     # Compile the program
     subprocess.run(
         ["cmake", "--build", PROJECT_DIRECTORY / "build"],
@@ -47,22 +55,30 @@ def main():
     # We can make this change later. The temp file is destroyed afterwards.
     with tempfile.TemporaryDirectory() as tmp:
         for integrator in INTEGRATORS:
-            # Copy the base config
-            config = copy.deepcopy(base_config)
+            # Loop over the number of times the base config says to halve the 
+            # step size.
+            for number_of_halves in range(0, args.number_of_times_to_half + 1):
+                # Copy the base config
+                config = copy.deepcopy(base_config)
 
-            # Assign the integrator
-            config["integrator"] = integrator
+                config["h"] /= 2**(number_of_halves)
 
-            # Write the config to a temporary file
-            config_path = Path(tmp) / f"{integrator}.json"
-            config_path.write_text(json.dumps(config, indent=2))
+                # Assign the integrator
+                config["integrator"] = integrator
 
-            # Feed the config to the program and run the simulation 
-            subprocess.run(
-                [SIMULATION_EXE, config_path],
-                check=True,
-                cwd=PROJECT_DIRECTORY 
-            )
+                # Write the config to a temporary file
+                config_path = Path(tmp) / f"{integrator}.json"
+                config_path.write_text(json.dumps(config, indent=2))
+
+                print(f"Running simulation with:\n")
+                print(f"\t Integrator: {config["integrator"]}\n")
+                print(f"\t h: {config["h"]}\n")
+                # Feed the config to the program and run the simulation 
+                subprocess.run(
+                    [SIMULATION_EXE, config_path],
+                    check=True,
+                    cwd=PROJECT_DIRECTORY 
+                )
 
 if __name__ == "__main__":
     main()
