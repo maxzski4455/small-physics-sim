@@ -8,16 +8,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Eigen3 REQUIRED NO_MODULE)
 
-# Test simulation exectuable
-add_executable(
-    sim 
-    src/main.cpp 
-)
-# Target directories
-target_include_directories(sim PRIVATE src/modules)
-# Link necessary libraries
-target_link_libraries(sim PRIVATE Eigen3::Eigen)
-
 # For configs
 include(FetchContent)
 FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
