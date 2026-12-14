@@ -18,8 +18,8 @@ template<typename T>
 class System
 {
     protected:
-        int n_;
-        int d_;
+        int n_; // Number of objects
+        int d_; // Number of dimensions
     /*
     Each system will need to keep track of it's objects and what type of 
     forces are applied to it. 

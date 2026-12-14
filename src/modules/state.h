@@ -58,9 +58,4 @@ class State
         {
             return x_;
         }
-
-        /*
-        We need a way to construct the initial values for the states. 
-        When should this be done?
-        */
 };
