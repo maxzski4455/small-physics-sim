@@ -41,8 +41,7 @@ def main():
     base_config = json.loads(
         args.config_path.read_text()
     )
-    print(f"Running simulation with:\n")
-    print(f"\t Integrator: {config["integrator"]}\n")
+
     # Compile the program
     subprocess.run(
         ["cmake", "--build", PROJECT_DIRECTORY / "build"],
@@ -70,9 +69,9 @@ def main():
                 config_path = Path(tmp) / f"{integrator}.json"
                 config_path.write_text(json.dumps(config, indent=2))
 
-                print(f"Running simulation with:\n")
-                print(f"\t Integrator: {config['integrator']}\n")
-                print(f"\t h: {config['h']}\n")
+                print(f"Running simulation: ")
+                print(f"\t Integrator: {config['integrator']}")
+                print(f"\t h: {config['h']}")
                 # Feed the config to the program and run the simulation 
                 subprocess.run(
                     [SIMULATION_EXE, config_path],
