@@ -10,6 +10,7 @@
 #include"state.h"
 #include"simulator.h"
 #include"Euler.h"
+#include"semi_implicit_euler.h"
 
 
 
@@ -71,7 +72,10 @@ int main(int argc, char* argv[])
     {
         integrator = std::make_unique<Euler<double>>();
     }
-    
+    else if(config["integrator"] == "semi_implicit_euler")
+    {
+        integrator = std::make_unique<Semi_Implicit_Euler<double>>();
+    }
     /*
     Simulator
     */ 
@@ -84,10 +88,14 @@ int main(int argc, char* argv[])
     */
 
     /*
-    Creates the directory name. The name includes the step size. 
+    Creates the directory name. The name includes the integrator and step size. 
+    Format of the file name will be
+        sim_name-integrator-h_size
     */
     std::ostringstream oss;
     oss << config["output_directory"].get<std::string>();
+    oss << config["system"]["name"].get<std::string>() << "-";
+    oss << config["integrator"].get<std::string>() << "-";
     oss << std::scientific << std::setprecision(4) << config["h"].get<double>();
     std::filesystem::path output_sim_dir = oss.str();
 

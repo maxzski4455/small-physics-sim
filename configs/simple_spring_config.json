@@ -1,14 +1,14 @@
 {
     "system": {
-        "name": "simple-spring",
+        "name": "simple_spring",
         "x_0": 1.0,
         "v_0": 0.0,
         "k": 10.0,
         "m": 5.0
     },
-    "integrator": "euler",
-    "h": 0.1,
+    "integrator": "semi_implicit_euler",
+    "h": 0.0001,
     "t_0": 0.0,
     "t_final": 10,
-    "output_directory": "output/simple-spring-euler-h0.01"
+    "output_directory": "output/"
 }
