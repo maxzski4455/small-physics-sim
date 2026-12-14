@@ -67,16 +67,19 @@ void Simulator<T>::run_sim(
     */
     number_of_steps_ = std::llround(t_final_ / h);
 
+    // Initial row.
+    *state_file << state_.get_time() << ',' << this->get_state()(0); 
+    *state_file << ',' << this->get_state()(1) << '\n';
+
     for(long long k = 0; k < number_of_steps_; k++)
     {
         integrator_->step(sys_, state_.get_time(), h_, state_.get_state_pointer());
         ++step_count_;
-        
-        *state_file << state_.get_time() << ',' << this->get_state()(0); 
-        *state_file << ',' << this->get_state()(1) << '\n';
 
         state_.set_time(t_0_ + h_ * step_count_); 
 
+        *state_file << state_.get_time() << ',' << this->get_state()(0); 
+        *state_file << ',' << this->get_state()(1) << '\n';
     }
 }
 
