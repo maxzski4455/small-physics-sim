@@ -1,5 +1,6 @@
 build/
+output/
 .DS_Store
 .vscode
 .venv/
-__pychace__
+__pycache__
