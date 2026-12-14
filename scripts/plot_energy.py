@@ -33,7 +33,7 @@ for simulation in simulations:
     data = simulation["data"]
     # Simulated energy calculations
     data['E'] = (
-        0.5 * config["system"]["m"] * data.v**2 + 0.5 * config["k"] * data.x**2
+        0.5 * config["system"]["m"] * data.v**2 + 0.5 * config["system"]["k"] * data.x**2
     )
 
     # Exact energy
