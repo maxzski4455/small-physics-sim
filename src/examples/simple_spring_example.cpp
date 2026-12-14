@@ -96,7 +96,7 @@ int main(int argc, char* argv[])
     oss << config["output_directory"].get<std::string>();
     oss << config["system"]["name"].get<std::string>() << "-";
     oss << config["integrator"].get<std::string>() << "-";
-    oss << std::scientific << std::setprecision(4) << config["h"].get<double>();
+    oss << std::scientific << std::setprecision(0) << config["h"].get<double>();
     std::filesystem::path output_sim_dir = oss.str();
 
     // Creates directory
