@@ -88,7 +88,7 @@ int main(int argc, char* argv[])
     */
     std::ostringstream oss;
     oss << config["output_directory"].get<std::string>();
-    oss << config["h"].get<double>();
+    oss << std::scientific << std::setprecision(4) << config["h"].get<double>();
     std::filesystem::path output_sim_dir = oss.str();
 
     // Creates directory
