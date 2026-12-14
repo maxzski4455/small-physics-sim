@@ -49,6 +49,6 @@ ax.set_xlabel("Time (s)")
 ax.set_ylabel("Total Energy (J)")
 ax.legend()
 
-fig.savefig("Comparing_Simulated_Energy.png")
+fig.savefig(project_directory / "figures/Comparing_Simulated_Energy.png")
 
 plt.show()
