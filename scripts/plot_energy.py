@@ -1,6 +1,7 @@
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
+import json
 
 """
 Creates a plot of energy simulated from a simple spring.
@@ -9,26 +10,44 @@ Creates a plot of energy simulated from a simple spring.
 # Project root directory
 project_directory = Path(__file__).resolve().parent.parent
 
-# Currently csv has no header but we know it should be ['t', 'x', 'v']
-simulated_data = pd.read_csv(
-    project_directory / "simple_spring_sim_state.csv", names=['t', 'x', 'v']
-)
+output_directory = project_directory / "output"
 
-# Simulated energy calculations
-simulated_data['E'] = (
-    0.5 * 5.0 * simulated_data.v**2 + 0.5 * 10.0 * simulated_data.x**2
-)
+# Simulations
+simulations = []
 
-# Exact energy
-exact_energy = (
-    0.5 * 5.0 * simulated_data.v.iloc[0]**2 + 
-    0.5 * 10.0 * simulated_data.x.iloc[0]**2
-) 
-
+# Loop over configs
+for config_path in sorted(output_directory.glob("*/config.json")):
+    config = json.loads(config_path.read_text())
+    data = pd.read_csv(config_path.parent / "state.csv")
+    simulations.append(
+        {
+            "config": config,
+            "data": data
+        }
+    )
 
 fig, ax = plt.subplots()
-ax.plot(simulated_data.t, simulated_data.E, label="Simulated")
+
+for simulation in simulations:
+    config = simulation["config"]
+    data = simulation["data"]
+    # Simulated energy calculations
+    data['E'] = (
+        0.5 * 5.0 * data.v**2 + 0.5 * 10.0 * data.x**2
+    )
+
+    # Exact energy
+    exact_energy = (
+        0.5 * 5.0 * data.v.iloc[0]**2 + 
+        0.5 * 10.0 * data.x.iloc[0]**2
+    ) 
+
+    ax.plot(data.t, data.E, label=config["integrator"])
+
+
 ax.axhline(exact_energy, linestyle="--", color='green', label="Exact")
+ax.set_xlabel("Time (s)")
+ax.set_ylabel("Total Energy (J)")
 ax.legend()
 
 fig.savefig("test.png")
