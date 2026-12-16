@@ -4,6 +4,8 @@ import copy
 import json
 import subprocess
 
+import spring_convergence
+
 """
 Loop over 3 integrators with the same simulation and compare the error.
 I want to store the results in the 
@@ -35,6 +37,13 @@ def main():
         help="Number of times to half h after running the base config"
     )
 
+    parser.add_argument(
+        "--generate_plots",
+        action="store_true",
+        help="If given it will run the spring_convergence.py script." \
+             "Creates plot of positional errors vs step size."
+    )
+
     args = parser.parse_args()
 
     base_config = json.loads(
@@ -54,7 +63,7 @@ def main():
     for integrator in INTEGRATORS:
         # Loop over the number of times the base config says to halve the 
         # step size. 
-        for number_of_halves in range(0, args.number_of_times_to_half + 1):
+        for number_of_halves in range(0, args.nhalves + 1):
             # Copy the base config
             config = copy.deepcopy(base_config)
 
@@ -80,6 +89,9 @@ def main():
                 check=True,
                 cwd=PROJECT_DIRECTORY 
             )
+
+    if args.generate_plots:
+        spring_convergence.generate_plot()
 
 if __name__ == "__main__":
     main()
