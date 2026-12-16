@@ -38,6 +38,12 @@ def main():
     )
 
     parser.add_argument(
+        "--results_directory",
+        type=Path,
+        help="Path to store the results of the simulations"
+    )
+
+    parser.add_argument(
         "--generate_plots",
         action="store_true",
         help="If given it will run the spring_convergence.py script." \
@@ -46,8 +52,25 @@ def main():
 
     args = parser.parse_args()
 
+    # Read base config
     base_config = json.loads(
         args.config_path.read_text()
+    )
+# Creates the directory name. The name includes the integrator and step size. 
+#     Each result will live in a directory that names off the parameters used in
+#     the run. These directories will have the format
+#         sim_name-t_0-t_final-statring_h_size-nhalves
+#     Inside such directories the results of indiviudal simulations will have the
+#     following format
+#         sim_name-integrator-t_0-t_final-starting_h_size-nhalves
+    # Configure the base output directory
+    base_config["output_directory"] = (
+        f'{base_config["output_directory"]}'
+        f'{base_config["system"]["name"]}-'
+        f't{base_config["t_0"]}-'
+        f'T{base_config["t_final"]}-'
+        f'{base_config["h"]}-'
+        f'{args.nhalves}/'
     )
 
     # Compile the program
