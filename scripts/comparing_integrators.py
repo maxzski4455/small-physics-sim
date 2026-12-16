@@ -29,7 +29,7 @@ def main():
     )
     # Number of times to half the step size
     parser.add_argument(
-        "--number_of_times_to_half",
+        "--nhalves",
         type=int,
         default=0,
         help="Number of times to half h after running the base config"
