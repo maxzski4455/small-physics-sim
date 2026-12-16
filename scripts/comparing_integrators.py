@@ -3,7 +3,6 @@ import argparse
 import copy
 import json
 import subprocess
-import tempfile
 
 """
 Loop over 3 integrators with the same simulation and compare the error.
@@ -48,36 +47,39 @@ def main():
         check=True
     )
 
-    # We write to a temporary folder so we can input our configs into our cpp 
-    # program because we read the json from argv[1].
-    # It would be nice to feed the json directly into the progam.
-    # We can make this change later. The temp file is destroyed afterwards.
-    with tempfile.TemporaryDirectory() as tmp:
-        for integrator in INTEGRATORS:
-            # Loop over the number of times the base config says to halve the 
-            # step size.
-            for number_of_halves in range(0, args.number_of_times_to_half + 1):
-                # Copy the base config
-                config = copy.deepcopy(base_config)
+    # We can now input the config file directly so there is no need for using
+    # a temporary directory. If we want to we can still feed the path to a 
+    # config.
 
-                config["h"] /= 2**(number_of_halves)
+    for integrator in INTEGRATORS:
+        # Loop over the number of times the base config says to halve the 
+        # step size. 
+        for number_of_halves in range(0, args.number_of_times_to_half + 1):
+            # Copy the base config
+            config = copy.deepcopy(base_config)
 
-                # Assign the integrator
-                config["integrator"] = integrator
+            config["h"] /= 2**(number_of_halves)
 
-                # Write the config to a temporary file
-                config_path = Path(tmp) / f"{integrator}.json"
-                config_path.write_text(json.dumps(config, indent=2))
+            # Assign the integrator
+            config["integrator"] = integrator
 
-                print(f"Running simulation: ")
-                print(f"\t Integrator: {config['integrator']}")
-                print(f"\t h: {config['h']}")
-                # Feed the config to the program and run the simulation 
-                subprocess.run(
-                    [SIMULATION_EXE, config_path],
-                    check=True,
-                    cwd=PROJECT_DIRECTORY 
-                )
+            # # Write the config to a temporary file
+            # config_path = Path(tmp) / f"{integrator}.json"
+            # config_path.write_text(json.dumps(config, indent=2))
+
+            print(f"Running simulation: ")
+            print(f"\t Integrator: {config['integrator']}")
+            print(f"\t h: {config['h']}")
+            # Feed the config directly to the program and run the simulation
+            subprocess.run(
+                [
+                    SIMULATION_EXE,
+                    "-"
+                ],
+                input=json.dumps(config).encode(), # Dict to json formatted string
+                check=True,
+                cwd=PROJECT_DIRECTORY 
+            )
 
 if __name__ == "__main__":
     main()
