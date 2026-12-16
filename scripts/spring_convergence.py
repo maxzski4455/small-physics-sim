@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent
 
-def generate_plot(results_directory : Path):
+def generate_plot(results_directory : Path, base_config : json):
 
     OUTPUT_DIRECTORY = (
         PROJECT_DIRECTORY / results_directory / "simulations_data"
@@ -55,6 +55,13 @@ def generate_plot(results_directory : Path):
             (config["h"], abs(x[-1] - x_exact), np.max(np.abs(E - E_0)))
         )
 
+    s = base_config["system"]
+    info = (f"k = {s['k']}, m = {s['m']}\n"
+            f"x₀ = {s['x_0']}, v₀ = {s['v_0']}\n"
+            f"t ∈ [{base_config['t_0']}, {base_config['t_final']}]")
+
+    fig, ax = plt.subplots(figsize=(9, 5))
+    
     # Create positional error plot
     for name, rows in results.items():
         # Get tuple data
@@ -70,20 +77,47 @@ def generate_plot(results_directory : Path):
             "o-", label=f"{name} (approximate slope {slope:.2f})"
         )
 
-    plt.title("Comparing Positional Convergence of a Simple Spring System")
-    plt.xlabel("Step Size (h)")
-    plt.ylabel("Positional Error (|x(T) - x_exact(T)|)")
-    plt.legend()
-    Path(
-        results_directory / 
-        "figures" 
-    ).mkdir(exist_ok=True) 
+    # # One line per integrator
+    # for name, rows in results.items():
+    #     h, positional_err, energy_err = np.array(sorted(rows)).T
+    #     slope = np.polyfit(np.log(h), np.log(positional_err), 1)[0]
+    #     ax.loglog(h, positional_err, "o-", markersize=5, linewidth=1.5,
+    #               label=f"{name.replace('_', ' ')}  (slope ≈ {slope:.2f})")
 
-    plt.savefig(
-        results_directory /
-        "figures" /
-        "simple_spring_positional_convergence.png"
-    )
+    ax.set_title("Positional convergence of a simple spring")
+    ax.set_xlabel("Step Size (h)")
+    ax.set_ylabel("Positional Error (|x(T) - x_exact(T)|)")
+    ax.legend()
 
+    # Legend and parameters outside the plot, on the right
+    #ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0),
+    #          title="Integrator", frameon=False)
+    ax.text(1.02, .5, info, transform=ax.transAxes, va="bottom", ha="left",
+            fontsize=9, family="monospace",
+            bbox=dict(boxstyle="round,pad=0.5", facecolor="0.95", edgecolor="0.7"))
+
+    figure_dir = results_directory / "figures"
+    figure_dir.mkdir(parents=True, exist_ok=True)
+
+    fig.subplots_adjust(right=0.75)   # axes use the left 75% of the figure
+    fig.savefig(figure_dir / "simple_spring_positional_convergence.png",
+                dpi=200, bbox_inches="tight")
 
     plt.show()
+    
+  
+    # plt.title("Comparing Positional Convergence of a Simple Spring System")
+    # plt.xlabel("Step Size (h)")
+    # Path(
+    #     results_directory / 
+    #     "figures" 
+    # ).mkdir(exist_ok=True) 
+
+    # plt.savefig(
+    #     results_directory /
+    #     "figures" /
+    #     "simple_spring_positional_convergence.png"
+    # )
+
+
+    # plt.show()
