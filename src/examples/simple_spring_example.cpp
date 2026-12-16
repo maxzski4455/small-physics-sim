@@ -93,15 +93,19 @@ int main(int argc, char* argv[])
     */
 
     /*
-    Creates the directory name. The name includes the integrator and step size. 
-    Format of the file name will be
-        sim_name-integrator-h_size
+    Creates the directory for the simulation name. 
+    The directory will have the format
+        sim_name-integrator-t_0-t_final-starting_h_sizes
     */
     std::ostringstream oss;
-    oss << config["output_directory"].get<std::string>();
+    oss << config["output_directory"].get<std::string>() ;
     oss << config["system"]["name"].get<std::string>() << "-";
     oss << config["integrator"].get<std::string>() << "-";
+    oss << config["t_0"] << "-";
+    oss << config["t_final"] << "-";
     oss << std::scientific << std::setprecision(0) << config["h"].get<double>();
+    
+    // Path ot directory
     std::filesystem::path output_sim_dir = oss.str();
 
     // Creates directory
