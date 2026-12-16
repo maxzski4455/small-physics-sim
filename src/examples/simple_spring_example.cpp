@@ -6,6 +6,7 @@
 #include<string>
 #include<nlohmann/json.hpp>
 
+#include"config_helper.hpp"
 #include"simple_spring_system.h"
 #include"state.h"
 #include"simulator.h"
@@ -24,8 +25,7 @@ int main(int argc, char* argv[])
     /*
     Input config for the simulation 
     */
-    std::ifstream config_input(argv[1]);
-    nlohmann::json config = nlohmann::json::parse(config_input);
+    nlohmann::json config = load_config(argc, argv);
 
     /*
     Parse the config for the system 
@@ -107,11 +107,8 @@ int main(int argc, char* argv[])
     // Creates directory
     std::filesystem::create_directories(output_sim_dir);
 
-    // Copys the config and puts it in the new directory
-    std::filesystem::copy_file(
-        argv[1], output_sim_dir / "config.json",
-        std::filesystem::copy_options::overwrite_existing);
-    /*^^^^^Overwriting operation may be unnecassary^^^^^^*/
+    // Write the config used for the simulation into its own directory.
+    std::ofstream(output_sim_dir / "config.json") << config.dump(4);
 
     /*
     Open file.
