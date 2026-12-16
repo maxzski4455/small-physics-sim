@@ -8,9 +8,12 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent
-OUTPUT_DIRECTORY = PROJECT_DIRECTORY / "output/comparing_integrators/"
 
-def generate_plot():
+def generate_plot(results_directory : Path):
+
+    OUTPUT_DIRECTORY = (
+        PROJECT_DIRECTORY / results_directory / "simulations_data"
+    )
     # Each key will be an integrator with with a list of of tuples of the form
     # (h, positional error, energy error)
     results = {} 
@@ -71,7 +74,16 @@ def generate_plot():
     plt.xlabel("Step Size (h)")
     plt.ylabel("Positional Error (|x(T) - x_exact(T)|)")
     plt.legend()
+    Path(
+        results_directory / 
+        "figures" 
+    ).mkdir(exist_ok=True) 
 
-    plt.savefig("figures/simple_spring_positional_convergence.png")
+    plt.savefig(
+        results_directory /
+        "figures" /
+        "simple_spring_positional_convergence.png"
+    )
+
 
     plt.show()
