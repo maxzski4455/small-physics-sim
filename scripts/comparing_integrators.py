@@ -3,6 +3,7 @@ import argparse
 import copy
 import json
 import subprocess
+import shutil
 
 import spring_convergence
 
@@ -38,12 +39,6 @@ def main():
     )
 
     parser.add_argument(
-        "--results_directory",
-        type=Path,
-        help="Path to store the results of the simulations"
-    )
-
-    parser.add_argument(
         "--generate_plots",
         action="store_true",
         help="If given it will run the spring_convergence.py script." \
@@ -56,6 +51,7 @@ def main():
     base_config = json.loads(
         args.config_path.read_text()
     )
+
 # Creates the directory name. The name includes the integrator and step size. 
 #     Each result will live in a directory that names off the parameters used in
 #     the run. These directories will have the format
@@ -72,6 +68,7 @@ def main():
         f'{base_config["h"]}-'
         f'{args.nhalves}/'
     )
+
 
     # Compile the program
     subprocess.run(
@@ -95,6 +92,11 @@ def main():
             # Assign the integrator
             config["integrator"] = integrator
 
+            # Change output directory
+            config["output_directory"] = (
+                f'{config["output_directory"]}simulations_data/'
+            )
+
             # # Write the config to a temporary file
             # config_path = Path(tmp) / f"{integrator}.json"
             # config_path.write_text(json.dumps(config, indent=2))
@@ -113,8 +115,15 @@ def main():
                 cwd=PROJECT_DIRECTORY 
             )
 
+    # Save base config for this simulation
+    shutil.copyfile(
+        args.config_path,
+        Path(f'{base_config["output_directory"]}/base_config.json')
+    )
     if args.generate_plots:
-        spring_convergence.generate_plot()
+        spring_convergence.generate_plot(
+            Path(base_config["output_directory"])
+        )
 
 if __name__ == "__main__":
     main()
