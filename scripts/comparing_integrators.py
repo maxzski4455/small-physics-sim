@@ -30,6 +30,14 @@ def main():
         type=Path,
         help="base config, e.g. configs/simple_spring_config.json"
     )
+
+    parser.add_argument(
+        "--h",
+        type=float,
+        default=-1.0,
+        help="Inital h"
+    )
+
     # Number of times to half the step size
     parser.add_argument(
         "--nhalves",
@@ -52,13 +60,18 @@ def main():
         args.config_path.read_text()
     )
 
-# Creates the directory name. The name includes the integrator and step size. 
-#     Each result will live in a directory that names off the parameters used in
-#     the run. These directories will have the format
-#         sim_name-t_0-t_final-statring_h_size-nhalves
-#     Inside such directories the results of indiviudal simulations will have the
-#     following format
-#         sim_name-integrator-t_0-t_final-starting_h_size-nhalves
+    # Configure base config h if a h was given.
+    if(args.h > 0):
+        base_config["h"] = args.h
+
+    # Creates the directory name. The name includes the integrator and step size. 
+    # Each result will live in a directory that names off the parameters used in
+    # the run. These directories will have the format
+    #   sim_name-t_0-t_final-statring_h_size-nhalves
+    # Inside this directory the results of the indiviudal simulations will have the
+    # following format
+    #   sim_name-integrator-t_0-t_final-starting_h_size-nhalves
+    #
     # Configure the base output directory
     base_config["output_directory"] = (
         f'{base_config["output_directory"]}'
@@ -68,6 +81,7 @@ def main():
         f'{base_config["h"]}-'
         f'{args.nhalves}/'
     )
+
 
 
     # Compile the program
@@ -122,7 +136,8 @@ def main():
     )
     if args.generate_plots:
         spring_convergence.generate_plot(
-            Path(base_config["output_directory"])
+            Path(base_config["output_directory"]),
+            base_config
         )
 
 if __name__ == "__main__":
