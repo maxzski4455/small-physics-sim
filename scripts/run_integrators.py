@@ -5,7 +5,8 @@ import json
 import subprocess
 import shutil
 
-import spring_convergence
+from spring_convergence import simple_spring_errors
+from plotting import plot_positional_errors
 
 """
 Loop over 3 integrators with the same simulation and compare the error.
@@ -135,9 +136,15 @@ def main():
         Path(f'{base_config["output_directory"]}/base_config.json')
     )
     if args.generate_plots:
-        spring_convergence.generate_plot(
-            Path(base_config["output_directory"]),
-            base_config
+        output_path = Path(base_config["output_directory"])
+        error_results = simple_spring_errors(
+            output_path
+        )
+        plot_positional_errors(
+            error_results,
+            base_config,
+            output_path,
+            display_fig=True
         )
 
 if __name__ == "__main__":
