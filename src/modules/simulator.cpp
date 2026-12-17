@@ -14,8 +14,7 @@
 /*
 Runs a simulation
 */
-template<typename T>
-void Simulator<T>::run_sim(double t_0, double t_final, double h)
+void Simulator::run_sim(double t_0, double t_final, double h)
 {
     this->t_0_ = t_0;
     this->t_final_ = t_final;
@@ -40,8 +39,7 @@ void Simulator<T>::run_sim(double t_0, double t_final, double h)
 /*
 Runs a simulation and writes the state values at every step to a csv file.
 */
-template<typename T>
-void Simulator<T>::run_sim(
+void Simulator::run_sim(
     double t_0, 
     double t_final, 
     double h, 

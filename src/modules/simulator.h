@@ -15,9 +15,6 @@
 /*
 The simulator actually carrying out the simulation. 
 */
-
-
-template<typename T>
 class Simulator
 {
 private:
@@ -26,18 +23,18 @@ private:
     double t_0_ = 0.0;
     double t_final_ = 0.0;
     double h_ = 0.0;
-    const System<T>& sys_;
-    std::unique_ptr<Integrator<T>> integrator_;
-    State<T> state_;
+    const System<double>& sys_;
+    std::unique_ptr<Integrator<double>> integrator_;
+    State<double> state_;
 /*
 Each simulator needs a system to simulate and a integrator to carry out
 the simulation. 
 */
 public:
     Simulator(
-        const System<T>& sys,
-        std::unique_ptr<Integrator<T>> integrator,
-        State<T> state
+        const System<double>& sys,
+        std::unique_ptr<Integrator<double>> integrator,
+        State<double> state
     ): 
         sys_(sys),
         integrator_(std::move(integrator)),
@@ -59,7 +56,7 @@ public:
         double h, 
         std::ofstream* state_file);
 
-    VectorX<T>& get_state()
+    VectorX<double>& get_state()
     {
         return state_.get_mutuable_state();
     }
@@ -73,28 +70,4 @@ public:
     {
         return state_.get_time();
     }
-
-    /*
-    Resets the simulation object. There is probably a better way to do this.
-    Doesn't currently work. The simulation object has a System object that is
-    constant. We can not reassign it a new System object?
-    */
-    void reset_sim(
-        const System<T>& sys,
-        std::unique_ptr<Integrator<T>> integrator,
-        State<T> state,
-        double t_0,
-        double h
-    )
-    {
-        sys_ = sys;
-        integrator_ = std::move(integrator);
-        state_ = std::move(state);
-        t_0_ = t_0;
-        h_ = h;
-    }
 };
-
-
-
-#include<simulator.tpp>
