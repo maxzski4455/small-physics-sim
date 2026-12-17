@@ -63,7 +63,7 @@ def plot_positional_errors(
 
     # Scientific notation both axies
     ax.xaxis.set_major_locator(FixedLocator(h_values))
-    ax.xaxis.set_major_formatter(FixedFormatter([f"{v:.1e}" for v in h_values]))
+    ax.xaxis.set_major_formatter(FixedFormatter([f"{v:.2e}" for v in h_values]))
     ax.xaxis.set_minor_locator(NullLocator())   
     ax.tick_params(axis="x", labelrotation=30)
     for lbl in ax.get_xticklabels():
