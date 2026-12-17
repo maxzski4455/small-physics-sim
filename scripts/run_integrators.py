@@ -5,7 +5,7 @@ import json
 import subprocess
 import shutil
 
-from spring_convergence import simple_spring_errors
+from spring_analysis import simple_spring_errors
 from plotting import plot_positional_errors
 
 """
@@ -75,7 +75,7 @@ def main():
     #
     # Configure the base output directory
     base_config["output_directory"] = (
-        f'{base_config["output_directory"]}'
+        f'{base_config["output_directory"]}/comparing_integrators/'
         f'{base_config["system"]["name"]}-'
         f't{base_config["t_0"]}-'
         f'T{base_config["t_final"]}-'
