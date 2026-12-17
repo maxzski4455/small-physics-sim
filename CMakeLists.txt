@@ -17,6 +17,7 @@ FetchContent_MakeAvailable(json)
 add_executable(
     simple_spring_example
     src/examples/simple_spring_example.cpp
+    src/modules/simulator.cpp
 )
 
 target_include_directories(simple_spring_example PRIVATE src/modules)
