@@ -84,7 +84,7 @@ int main(int argc, char* argv[])
     /*
     Simulator
     */ 
-    Simulator<double> sim(sys, std::move(integrator), x);
+    Simulator sim(sys, std::move(integrator), x);
 
     /*
     Handling where the run info will be stored after the sim is complete. 
