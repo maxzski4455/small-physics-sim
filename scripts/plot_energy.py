@@ -44,6 +44,7 @@ for simulation in simulations:
 
     ax.plot(data.t, data.E, label=config["integrator"])
 
+ax.set_title("Comparing Integrator Errors")
 ax.axhline(exact_energy, linestyle="--", color='green', label="Exact")
 ax.set_xlabel("Time (s)")
 ax.set_ylabel("Total Energy (J)")
