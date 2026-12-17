@@ -5,6 +5,7 @@
 #include<filesystem>
 #include<string>
 #include<nlohmann/json.hpp>
+#include<string>
 
 #include"config_helper.hpp"
 #include"simple_spring_system.h"
@@ -13,8 +14,7 @@
 #include"Euler.h"
 #include"Semi_Implicit_Euler.h"
 #include"Rk4.h"
-
-
+#include"simulation_helpers.h"
 
 /*
 This will be an executable that is used to test the simple spring simulation.
@@ -30,61 +30,37 @@ int main(int argc, char* argv[])
     /*
     Parse the config for the system 
     */
-    auto config_system = config["system"];
+    auto config_system = config.at("system");
 
     /*
-    File for writing the results of the simulation.
+    Create system 
     */
-    std::ofstream state_out_file;
-
+    auto system = make_system(config_system);
 
     /*
-    Simple Spring System
+    Create state
     */
-    Simple_1D_Spring<double> sys(
-        config_system["x_0"],
-        config_system["v_0"],
-        config_system["k"],
-        config_system["m"]
-    );
-
-    /*
-    State Vector
-    */
-    State<double> x(1, 1, config.at("t_0")); // 1 object, 1 dimension, t=0
-
-    /*
-    Populating State Vector
-
-    It would be nice to have a cleaner way of doing this. 
-    One possilbe way would be to have a state constructor that accepts a 
-    system and then populates the state vector accordingly.
-    */
-    x.get_mutuable_state() << config_system["x_0"], config_system["v_0"];
+    State<double> x = system->initial_state(config_system, config.at("t_0"));
 
     /*
     Integrator 
     */
-    std::unique_ptr<Integrator<double>> integrator;
+    std::unique_ptr<Integrator<double>> integrator = make_integrator(
+        config
+    );
+
     /*
-    We need a function that handles what integrator to assign given a string. 
+    File for writing the results of the simulation.
     */
-    if(config["integrator"] == "euler")
-    {
-        integrator = std::make_unique<Euler<double>>();
-    }
-    else if(config["integrator"] == "semi_implicit_euler")
-    {
-        integrator = std::make_unique<Semi_Implicit_Euler<double>>();
-    }
-    else if(config["integrator"] == "rk4")
-    {
-        integrator = std::make_unique<Rk4<double>>();
-    }
+    
+    std::ofstream state_out_file;
+
     /*
     Simulator
+    Instead of passing all the objects to the simulator could we just pass the
+    simulator a config and then build the objects from there?
     */ 
-    Simulator sim(sys, std::move(integrator), x);
+    Simulator sim(*system, std::move(integrator), x); 
 
     /*
     Handling where the run info will be stored after the sim is complete. 
