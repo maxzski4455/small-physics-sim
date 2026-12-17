@@ -26,7 +26,6 @@ nlohmann::json load_config(int argc, char* argv[])
         {
             throw std::runtime_error("Cannot open the config file.");
         }
-        
         return nlohmann::json::parse(config_file);
     }
 }
