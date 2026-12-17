@@ -1,6 +1,7 @@
 #pragma once
 
 #include<Eigen/Dense>
+#include<nlohmann/json.hpp>
 
 
 #include"state.h"
@@ -36,4 +37,9 @@ class System
             const VectorX<T>& x, 
             VectorX<T>* xdot
         ) const = 0;
+
+
+        virtual State<T> initial_state(
+            const nlohmann::json& system_config,
+            double t_0) const = 0;
 };
