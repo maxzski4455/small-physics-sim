@@ -29,5 +29,4 @@ nlohmann::json load_config(int argc, char* argv[])
         
         return nlohmann::json::parse(config_file);
     }
-
 }
