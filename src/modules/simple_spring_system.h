@@ -2,9 +2,11 @@
 
 #include<cmath>
 #include<Eigen/Dense>
+#include<nlohmann/json.hpp>
 
 #include"types.h"
 #include"system.h"
+#include"state.h"
 
 
 /*
@@ -64,6 +66,14 @@ public:
         , m_(m)
         {
         }
+    Simple_1D_Spring(const nlohmann::json& system_config)
+        : System<T>(1,1) // 1 object and 1 dimension
+        , x_0_(system_config.at("x_0"))
+        , v_0_(system_config.at("v_0"))
+        , k_(system_config.at("k"))
+        , m_(system_config.at("m"))
+        {
+        }
     
     void time_derivative(
         double t,
@@ -77,6 +87,19 @@ public:
         */
         (*xdot)(0) = x(1);
         (*xdot)(1) = -1 * (k_/m_) * x(0);
+    }
+    
+    /*
+    Returns the initial state of a simple spring 
+    */
+    State<T> initial_state(
+        const nlohmann::json& system_config,
+        double t_0) const override
+    {
+        State<T> x(1, 1, t_0);
+        x.get_mutuable_state() <<   system_config.at("x_0").get<double>(),
+                                    system_config.at("v_0").get<double>();
+        return x;
     }
 
     /*
