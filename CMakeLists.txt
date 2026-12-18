@@ -19,6 +19,12 @@ add_executable(
     src/examples/simple_spring_example.cpp
     src/modules/simulator.cpp
 )
+target_include_directories(simple_spring_example PRIVATE src/modules)
+
+target_link_libraries(
+    simple_spring_example PRIVATE Eigen3::Eigen
+    nlohmann_json::nlohmann_json
+)
 
 # Pendulum executable
 add_executable(
@@ -26,12 +32,13 @@ add_executable(
     src/examples/pendulum_example.cpp
     src/modules/simulator.cpp
 )
-
-target_include_directories(simple_spring_example PRIVATE src/modules)
+target_include_directories(pendulum_example PRIVATE src/modules)
 
 target_link_libraries(
-    simple_spring_example PRIVATE Eigen3::Eigen
+    pendulum_example PRIVATE
+    Eigen3::Eigen
     nlohmann_json::nlohmann_json
 )
+
 
 
