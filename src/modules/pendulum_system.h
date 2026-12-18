@@ -109,7 +109,7 @@ will live in the derivative function of the system.
 
 
 template<typename T>
-class m_System final : public System<T>
+class Pendulum_System final : public System<T>
 {
 private:
     double g_;
@@ -120,7 +120,8 @@ private:
 
 public:
     Pendulum_System(const nlohmann::json& system_config)
-        :   g_(system_config.at("g").get<double>()),
+        :   System<T>(system_config.at("n_rods").get<int>(), 2), 
+            g_(system_config.at("g").get<double>()),
             masses_(system_config.at("masses").get<std::vector<double>>()),
             lengths_(system_config.at("lengths").get<std::vector<double>>())
     {
@@ -173,7 +174,7 @@ public:
         for(int i = 0; i < n; i++)
         {
             x_ref[i] = thetas[i];
-            x_ref[n_rods + i] = omegas[i];
+            x_ref[n + i] = omegas[i];
         }
         return x;
     }
@@ -196,7 +197,7 @@ public:
         const VectorX<T> omegas = x.tail(n);
 
         // Mass matrix
-        Eigen::MatriXd M = Eigen::MatriXd::Zero(n,n);
+        Eigen::MatrixXd M = Eigen::MatrixXd::Zero(n,n);
         for(int i = 0; i < n; i++)
         {
             for(int j = 0; j < n; j++)
@@ -205,10 +206,9 @@ public:
                 for(int k = j; k <= n; k++)
                 {
                     cummulative_mass += this->masses_[k];
-                    this->lengths_[k] * this->lengths_[j];
                 }
-                M(i,j) =    this->cummulative_masses_ *
-                            this->lengths_[k] * 
+                M(i,j) =    this->cummulative_masses_[j] *
+                            this->lengths_[i] * 
                             this->lengths_[j] *
                             std::cos(thetas[i] - thetas[j]);
 
