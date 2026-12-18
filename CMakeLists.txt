@@ -20,6 +20,13 @@ add_executable(
     src/modules/simulator.cpp
 )
 
+# Pendulum executable
+add_executable(
+    pendulum_example
+    src/examples/pendulum_example.cpp
+    src/modules/simulator.cpp
+)
+
 target_include_directories(simple_spring_example PRIVATE src/modules)
 
 target_link_libraries(
