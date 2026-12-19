@@ -44,9 +44,12 @@ int main(int argc, char* argv[])
     oss << config["t_0"] << "-";
     oss << config["t_final"] << "-";
     oss << std::scientific << std::setprecision(0) << config["h"].get<double>();
-    
+
     // Path ot directory
     std::filesystem::path output_sim_dir = oss.str();
+    
+    // Write path name for the results directory
+    config.at("output_directory") = oss.str();
 
     // Creates directory
     std::filesystem::create_directories(output_sim_dir);
