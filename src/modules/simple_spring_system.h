@@ -96,7 +96,7 @@ public:
         const nlohmann::json& system_config,
         double t_0) const override
     {
-        State<T> x(1, 1, t_0);
+        State<T> x(1, 2, t_0);
         x.get_mutuable_state() <<   system_config.at("x_0").get<double>(),
                                     system_config.at("v_0").get<double>();
         return x;
