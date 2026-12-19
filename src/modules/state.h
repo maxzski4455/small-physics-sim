@@ -32,7 +32,7 @@ class State
         The argument d is the number of dimensions that the state has.
         */
         State(int n, int d, double t_0)
-            : x_(2 * n * d),
+            : x_(n * d),
             n_(n),
             d_(d),
             t_(t_0)
