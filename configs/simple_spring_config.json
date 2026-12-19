@@ -6,7 +6,7 @@
         "k": 10.0,
         "m": 5.0
     },
-    "integrator": "",
+    "integrator": "rk4",
     "h": 0.1,
     "t_0": 0.0,
     "t_final": 10.0,
