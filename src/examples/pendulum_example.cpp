@@ -1,11 +1,9 @@
-#include<iostream>
 #include<iomanip>
 #include<memory>
 #include<fstream>
 #include<filesystem>
 #include<string>
 #include<nlohmann/json.hpp>
-#include<iostream>  
 #include<string>
 
 #include"config_helper.hpp"
@@ -63,7 +61,7 @@ int main(int argc, char* argv[])
     */
     state_out_file.open(output_sim_dir / "state.csv");
     // Column headers for a system with 2 pendulums
-    state_out_file << "t,theta_0,theta_1,omega_0,omega_1\n"; 
+    state_out_file << "t,theta_0,theta_1,omega_0,omega_1,E\n"; 
 
     /*
     Parse the config for the system 
@@ -96,8 +94,5 @@ int main(int argc, char* argv[])
         config.at("t_final").get<double>(),
         config.at("h").get<double>(),
         &state_out_file);
-    
-    state_out_file.close();
-
 
 }
