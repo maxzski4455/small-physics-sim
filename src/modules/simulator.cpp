@@ -77,7 +77,7 @@ void Simulator::run_sim(
     auto write_row = [&]() {
     *state_file << state_.get_time() << ','
                 << this->get_state().transpose().format(csv_row) << ','
-                << this->sys_.compute_energy(this->get_state()) << ',' 
+                << this->sys_.compute_energy(this->get_state()) 
                 << '\n';
     };
 
