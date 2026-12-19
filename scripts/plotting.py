@@ -2,6 +2,7 @@ from pathlib import Path
 import json
 import numpy as np
 import matplotlib.pyplot as plt
+import pandas as pd
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter, NullLocator
 
 
@@ -79,6 +80,35 @@ def plot_positional_errors(
 
     fig.subplots_adjust(right=0.75)   # axes use the left 75% of the figure
     fig.savefig(fig_dir / "simple_spring_positional_errors.png",
+                dpi=200, bbox_inches="tight")
+
+    if display_fig:
+        plt.show()
+    else:
+        plt.close(fig)
+
+def plot_energy(
+    config: dict,
+    display_fig: bool = True 
+):
+    results_path = Path(config["output_directory"])
+    fig_dir = results_path 
+    sim_data = pd.read_csv(
+        results_path / "state.csv"
+    )
+    print(sim_data.columns)
+
+    print(sim_data["E"])
+    # Currently not very robust but that is okay.
+    fig, ax = plt.subplots(figsize=(9,5))
+
+    ax.plot(sim_data["t"], sim_data["E"])
+
+
+    fig_dir.mkdir(parents=True, exist_ok=True)
+
+    fig.subplots_adjust(right=0.75)   # axes use the left 75% of the figure
+    fig.savefig(fig_dir / "test_energy_fig.png",
                 dpi=200, bbox_inches="tight")
 
     if display_fig:
