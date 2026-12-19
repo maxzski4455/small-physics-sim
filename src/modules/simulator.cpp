@@ -2,7 +2,6 @@
 #include <stdexcept>
 #include<fstream>
 
-#include"types.h"
 #include"state.h"
 #include"system.h"
 #include"test_system.h"
@@ -77,7 +76,9 @@ void Simulator::run_sim(
     // Function to write the state at a given time.
     auto write_row = [&]() {
     *state_file << state_.get_time() << ','
-                << this->get_state().transpose().format(csv_row) << '\n';
+                << this->get_state().transpose().format(csv_row) << ','
+                << this->sys_.compute_energy(this->get_state()) << ',' 
+                << '\n';
     };
 
     // Initial Row
