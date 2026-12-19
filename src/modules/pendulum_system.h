@@ -127,6 +127,35 @@ public:
     }
 
     /*
+    Function that builds the mass matrix 
+    */
+    Eigen::MatrixXd build_mass_matrix(const VectorX<T>& x) const
+    {
+       // Number of rods
+        const int n = x.size() / 2;
+
+        // Thetas
+        const VectorX<T> thetas = x.head(n); 
+
+        // Mass matrix
+        Eigen::MatrixXd M = Eigen::MatrixXd::Zero(n,n);
+        for(int i = 0; i < n; i++)
+        {
+            for(int j = 0; j < n; j++)
+            {
+                
+                M(i,j) =    this->cumulative_masses_[std::max(i,j)] *
+                            this->lengths_[i] * 
+                            this->lengths_[j] *
+                            std::cos(thetas[i] - thetas[j]);
+
+            }
+        }
+        return M;
+    };
+
+
+    /*
     Derivative 
     */
     void time_derivative(
@@ -143,20 +172,7 @@ public:
         // Omegas
         const VectorX<T> omegas = x.tail(n);
 
-        // Mass matrix
-        Eigen::MatrixXd M = Eigen::MatrixXd::Zero(n,n);
-        for(int i = 0; i < n; i++)
-        {
-            for(int j = 0; j < n; j++)
-            {
-                
-                M(i,j) =    this->cumulative_masses_[std::max(i,j)] *
-                            this->lengths_[i] * 
-                            this->lengths_[j] *
-                            std::cos(thetas[i] - thetas[j]);
-
-            }
-        }
+        Eigen::MatrixXd M = build_mass_matrix(x);
 
         // Force Vector
         VectorX<T> f = VectorX<T>::Zero(n);
@@ -192,6 +208,12 @@ public:
         (*xdot).head(n) = x.tail(n);
         (*xdot).tail(n) = qddot;
     }
+
+
+    /*
+    Function for computing the energy. 
+    */
+    
 
 };
 
