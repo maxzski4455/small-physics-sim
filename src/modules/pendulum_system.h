@@ -154,14 +154,10 @@ public:
         return M;
     };
 
-
     /*
-    Derivative 
+    Function that builds the force vector 
     */
-    void time_derivative(
-        double t,
-        const VectorX<T>& x,
-        VectorX<T>* xdot) const override
+    VectorX<T> build_force_vector(const VectorX<T>& x) const
     {
         // Number of rods
         const int n = x.size() / 2;
@@ -172,11 +168,8 @@ public:
         // Omegas
         const VectorX<T> omegas = x.tail(n);
 
-        Eigen::MatrixXd M = build_mass_matrix(x);
-
         // Force Vector
         VectorX<T> f = VectorX<T>::Zero(n);
-        
         for(int i = 0; i < n; i++)
         {
             f(i) =  -1 * this->cumulative_masses_[i] *
@@ -194,6 +187,24 @@ public:
                         omegas[j]*omegas[j];
             }
         }
+        return f;
+    }
+
+
+    /*
+    Derivative 
+    */
+    void time_derivative(
+        double t,
+        const VectorX<T>& x,
+        VectorX<T>* xdot) const override
+    {
+        // Number of rods
+        const int n = x.size() / 2;
+
+        Eigen::MatrixXd M = build_mass_matrix(x);
+
+        VectorX<T> f = build_force_vector(x);
 
         /*
         Now that we have the force vector and mass matrix we can 
