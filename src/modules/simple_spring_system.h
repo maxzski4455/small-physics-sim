@@ -102,29 +102,9 @@ public:
         return x;
     }
 
-    /*
-    A function that returns the approximated kenetic energy of the system 
-    */
-    T compute_kinetic_energy(const VectorX<T>& x) const
+    T compute_energy(const VectorX<T>& x) const override
     {
-            return 0.5 * (m_ * x(1)*x(1));
-    }
-
-    /*
-    A function that returns the approximated kenetic energy of the system 
-    */
-    T compute_potential_energy(const VectorX<T>& x) const
-    {
-            return 0.5 * (k_ * x(0)*x(0));
-    }
-
-    /*
-    A function that returns the approximated total energy of the system at a 
-    given time. 
-    */
-    T compute_total_energy(const VectorX<T>& x) const
-    {
-        return compute_kinetic_energy(x) + compute_potential_energy(x);
+        return 0.5 * ((m_ * x(1)*x(1)) + (k_ * x(0)*x(0)));
     }
 
     /*
@@ -142,6 +122,6 @@ public:
     */
     T total_energy_error(const VectorX<T>& x) const
     {
-        return std::abs(exact_total_energy() - compute_total_energy(x));
+        return std::abs(exact_total_energy() - compute_energy(x));
     }
 };
