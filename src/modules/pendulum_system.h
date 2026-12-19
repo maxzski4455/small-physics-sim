@@ -224,7 +224,32 @@ public:
     /*
     Function for computing the energy. 
     */
-    
+    T compute_energy(const VectorX<T>& x) const override
+    {
+        // Number of rods
+        const int n = x.size() / 2;
 
+        // Thetas
+        const VectorX<T> thetas = x.head(n); 
+
+        // Omegas
+        const VectorX<T> omegas = x.tail(n);
+
+        // Energy
+        T kinetic = 0.0, potential = 0.0;
+
+        for (int i = 0; i < n; i++) {
+            potential -=    cumulative_masses_[i] *
+                            g_ *
+                            lengths_[i] *
+                            std::cos(thetas[i]);
+            for (int j = 0; j < n; j++)
+                kinetic +=  0.5 * cumulative_masses_[std::max(i, j)] *
+                            lengths_[i]*lengths_[j] *
+                            std::cos(thetas[i] - thetas[j]) *
+                            omegas[i]*omegas[j];
+        }
+        return kinetic + potential;
+    }
 };
 
