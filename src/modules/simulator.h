@@ -58,7 +58,7 @@ public:
 
     VectorX<double>& get_state()
     {
-        return state_.get_mutuable_state();
+        return state_.get_mutable_state();
     }
 
     int get_step_count()

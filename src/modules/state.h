@@ -54,7 +54,7 @@ class State
             return &x_;
         }
 
-        VectorX<T>& get_mutuable_state()
+        VectorX<T>& get_mutable_state()
         {
             return x_;
         }

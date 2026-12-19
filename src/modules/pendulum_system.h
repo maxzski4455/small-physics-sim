@@ -120,8 +120,8 @@ public:
         
         for(int i = 0; i < n; i++)
         {
-            x.get_mutuable_state()[i] = thetas[i];
-            x.get_mutuable_state()[n + i] = omegas[i];
+            x.get_mutable_state()[i] = thetas[i];
+            x.get_mutable_state()[n + i] = omegas[i];
         }
         return x;
     }
