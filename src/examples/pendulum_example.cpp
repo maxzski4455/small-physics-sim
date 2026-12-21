@@ -35,12 +35,13 @@ int main(int argc, char* argv[])
     /*
     Creates the directory for the simulation name. 
     The directory will have the format
-        sim_name-integrator-t_0-t_final-starting_h_sizes
+        sim_name-integrator-n_rods-t_0-t_final-starting_h_sizes
     */
     std::ostringstream oss;
     oss << config["output_directory"].get<std::string>() ;
     oss << config["system"]["name"].get<std::string>() << "-";
     oss << config["integrator"].get<std::string>() << "-";
+    oss << config["system"]["n_rods"].get<int>() << "-";
     oss << config["t_0"] << "-";
     oss << config["t_final"] << "-";
     oss << std::scientific << std::setprecision(0) << config["h"].get<double>();
@@ -63,13 +64,30 @@ int main(int argc, char* argv[])
     function.
     */
     state_out_file.open(output_sim_dir / "state.csv");
-    // Column headers for a system with 2 pendulums
-    state_out_file << "t,theta_0,theta_1,omega_0,omega_1,E\n"; 
 
     /*
     Parse the config for the system 
     */
     auto config_system = config.at("system");
+
+    // Column headers for a system with 2 pendulums
+    state_out_file << "t";//,theta_0,theta_1,omega_0,omega_1,E\n"; 
+
+    /*
+    Column Headers n_rods
+    */
+    for(int i = 0; i < config_system.at("n_rods").get<int>(); i++)
+    {
+        state_out_file << ",theta_" << i;
+    } 
+    for(int i = 0; i < config_system.at("n_rods").get<int>(); i++)
+    {
+        state_out_file << ",omega_" << i;
+    } 
+
+    state_out_file << ",E\n";
+
+   
 
     /*
     Create system 
