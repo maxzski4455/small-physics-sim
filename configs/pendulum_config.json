@@ -3,13 +3,27 @@
         "name": "pendulum",
         "g": 9.81,
         "n_rods": 2,
-        "thetas_0": [10.0,5.0],
-        "omegas_0": [0.0,0.0],
-        "masses": [5.0,5.0],
-        "lengths": [1.0,1.0]
+        "state": {
+            "thetas_0": [
+                10.0,
+                10.0
+            ],
+            "omegas_0": [
+                0.0,
+                0.0
+            ],
+            "masses": [
+                5.0,
+                5.0
+            ],
+            "lengths": [
+                1.0,
+                1.0
+            ]
+        }
     },
     "integrator": "rk4",
-    "h": 0.01,
+    "h": 0.0001,
     "t_0": 0.0,
     "t_final": 10.0,
     "output_directory": "output/pendulum_tests/"
