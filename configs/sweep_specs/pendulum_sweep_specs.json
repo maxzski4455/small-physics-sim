@@ -1,0 +1,27 @@
+{
+    "base_config_path": "configs/pendulum_config.json",
+    "number_of_objects": 3,
+    "state_variables": {
+        "thetas_0": {
+            "kind": "uniform",
+            "low": 0.5,
+            "high": 1.5
+        },
+        "omegas_0": {
+            "kind": "uniform",
+            "low": 1.0,
+            "high": 5.0
+        },
+        "lengths": {
+            "kind": "uniform",
+            "low": 1.0,
+            "high": 10
+        },
+        "masses": {
+            "kind": "value",
+            "value": 5.0
+    
+        }
+   },
+   "seed": 52
+}
