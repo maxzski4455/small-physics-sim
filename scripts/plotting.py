@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import string
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -87,8 +88,9 @@ def plot_positional_errors(
     else:
         plt.close(fig)
 
-def plot_energy(
+def plot_quantity_vs_time(
     config: dict,
+    quantity: string,
     display_fig: bool = True 
 ):
     results_path = Path(config["output_directory"])
@@ -102,13 +104,20 @@ def plot_energy(
     # Currently not very robust but that is okay.
     fig, ax = plt.subplots(figsize=(9,5))
 
-    ax.plot(sim_data["t"], sim_data["E"])
+    ax.plot(sim_data["t"], sim_data[quantity])
+
+    ax.set_title(f'{quantity} over simulation duration')
+
+    ax.set_xlabel("Time")
+    ax.set_ylabel(quantity)
+
+    ax.grid(True)
 
 
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     fig.subplots_adjust(right=0.75)   # axes use the left 75% of the figure
-    fig.savefig(fig_dir / "test_energy_fig.png",
+    fig.savefig(fig_dir / f'{quantity}_vs_t_fig.png',
                 dpi=200, bbox_inches="tight")
 
     if display_fig:
