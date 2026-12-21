@@ -1,11 +1,8 @@
 from pathlib import Path
 import argparse
-import copy
 import json
-import subprocess
-import shutil
 
-from plotting import plot_quantity_vs_time
+from plotting_tools.plotting import plot_quantity_vs_time
 
 def main():
     parser = argparse.ArgumentParser()

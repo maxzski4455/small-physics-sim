@@ -5,8 +5,8 @@ import json
 import subprocess
 import shutil
 
-from spring_analysis import simple_spring_errors
-from plotting import plot_positional_errors
+from scripts.spring_analysis import simple_spring_errors
+from plotting_tools.plotting import plot_positional_errors
 
 """
 Loop over 3 integrators with the same simulation and compare the error.
