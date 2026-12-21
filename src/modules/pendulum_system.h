@@ -71,8 +71,16 @@ public:
     Pendulum_System(const nlohmann::json& system_config)
         :   System<T>(system_config.at("n_rods").get<int>(), 2), 
             g_(system_config.at("g").get<double>()),
-            masses_(system_config.at("masses").get<std::vector<double>>()),
-            lengths_(system_config.at("lengths").get<std::vector<double>>())
+            masses_(
+                system_config
+                .at("state")
+                .at("masses")
+                .get<std::vector<double>>()),
+            lengths_(
+                system_config
+                .at("state")
+                .at("lengths")
+                .get<std::vector<double>>())
     {
         const int n = system_config.at("n_rods").get<int>();
         /*
@@ -103,8 +111,12 @@ public:
         const nlohmann::json& system_config,
         double t_0) const override
     {
-        auto thetas = system_config.at("thetas_0").get<std::vector<double>>();
-        auto omegas = system_config.at("omegas_0").get<std::vector<double>>();
+        nlohmann::json system_quantities = system_config.at("state");
+
+        auto thetas =   system_quantities
+                        .at("thetas_0").get<std::vector<double>>();
+        auto omegas =   system_quantities
+                        .at("omegas_0").get<std::vector<double>>();
         int n = system_config.at("n_rods").get<int>();
 
         if (thetas.size() != n || omegas.size() != n)
