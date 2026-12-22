@@ -1,7 +1,7 @@
 {
     "base_config_path": "configs/pendulum_config.json",
-    "number_of_objects": 3,
-    "state_variables": {
+    "number_of_objects": 2,
+    "state": {
         "thetas_0": {
             "kind": "uniform",
             "low": 0.5,
