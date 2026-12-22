@@ -9,8 +9,8 @@ from pathlib import Path
 def generate_config(
         base_config : dict,
         spec : dict,
-        show_config : bool = False,
-        rng = None
+        rng = None,
+        show_config : bool = False
     ) -> dict:
     """
     Script that generates a config for a simulaiton. The spec is used to 
@@ -21,32 +21,44 @@ def generate_config(
     config = copy.deepcopy(base_config)
 
     # Get the quantities that the function will edit. This is also a dict.
-    config_state_variables = config["system"]["state"]
+    config_state = config["system"]["state"]
 
     # Populate the initial values of the base config.
-    for variable, var_dict in spec["state_variables"].items():
+    for variable_key, variable_dict in spec["state"].items():
+        # Validate the variable
+        if variable_key not in config_state.keys():
+            raise KeyError(
+                f'Variable: {variable_key!r} not found in the base config. '
+                f'Variables in the base config are: '
+                f'{list(config_state.keys())}'
+            )
         # Same value for all objects.
-        if var_dict["kind"] == "value":
-            config_state_variables[variable] = (
-                [var_dict["value"]] * spec["number_of_objects"]
+        if variable_dict["kind"] == "value":
+            config_state[variable_key] = (
+                [variable_dict["value"]] * spec["number_of_objects"]
             )
         # Samples a value from a uniform distribution for each object. 
-        elif var_dict["kind"] == "uniform":
-            config_state_variables[variable] = (
+        elif variable_dict["kind"] == "uniform":
+            config_state[variable_key] = (
                 rng.uniform(
-                    var_dict["low"],
-                    var_dict["high"],
+                    variable_dict["low"],
+                    variable_dict["high"],
                     spec["number_of_objects"]
                 ).tolist()
+            )
+
+        # Validate the type of data
+        else:
+            raise ValueError(
+                f'Unknown kind of {variable_dict["kind"]!r} '
+                f'Must be either strings: '
+                f'value, '
+                f'uniform'
             )
 
     # Pendulum case
     if config["system"]["name"] == "pendulum":
         config["system"]["n_rods"] = spec["number_of_objects"]
-
-    # Prints the config as a json.
-    if show_config:
-        print(json.dumps(config, indent=4))
 
     return config
     
@@ -62,6 +74,7 @@ if __name__ == "__main__":
         type=Path,
         help="Path to the sweep spec such as config/sweeps/sweep_spec.json"
     )
+
     # Seed for random number generator
     parser.add_argument(
         "--seed",
@@ -77,13 +90,6 @@ if __name__ == "__main__":
         help="Number of objects"
     )
 
-    # Option to show the config
-    parser.add_argument(
-        "--show_config",
-        action="store_true",
-        help="Displays the config on the command line."
-    )
-
     args = parser.parse_args()
 
     # Read specs and base config.
@@ -93,11 +99,14 @@ if __name__ == "__main__":
             base_config = json.load(f1)
 
     # Number of objects
-    if args.n: 
+    if args.n is not None: 
         spec["number_of_objects"] = args.n
 
     # Set random number generator
-    rng = np.random.default_rng(args.seed)
+    if args.seed is not None:
+        rng = np.random.seed(args.seed)
+    else:
+        rng = np.random.default_rng()
 
     # Create the config
     config = generate_config(
