@@ -20,7 +20,8 @@ if __name__ == "__main__":
 
     # Number of objects
     parser.add_argument(
-        "n",
+        "-n",
+        "--number_of_runs",
         type=int,
         help="Number of runs"
     )
@@ -47,6 +48,15 @@ if __name__ == "__main__":
         spec = json.load(f0)
         with open(spec["base_config_path"]) as f1:
             base_config = json.load(f1)
+
+    # Set the number of runs if not given
+    if args.n is not None:
+        spec["number_of_runs"] = args.n
+    elif args.n is None and "number_of_runs" not in spec.keys():
+        raise AssertionError(
+            f"Number of runs is not not given. Please provide an input argument"
+            f" -n or insert 'number_of_runs' in the sweep spec"
+        )
 
     # Set output directory for training data
     if args.output_dir_name is not None:
@@ -86,7 +96,6 @@ if __name__ == "__main__":
             spec,
             rng,
         )
-
 
         # Run simulation
         subprocess.run(
