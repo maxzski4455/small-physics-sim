@@ -10,7 +10,6 @@ def generate_config(
         base_config : dict,
         spec : dict,
         rng = None,
-        show_config : bool = False
     ) -> dict:
     """
     Script that generates a config for a simulaiton. The spec is used to 
