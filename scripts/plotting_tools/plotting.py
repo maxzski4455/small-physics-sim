@@ -55,7 +55,7 @@ def plot_positional_errors(
 
     s = config["system"]
     info = (f"k = {s['k']}, m = {s['m']}\n"
-            f"x₀ = {s['x_0']}, v₀ = {s['v_0']}\n"
+            f"x₀ = {s["state"]['x_0']}, v₀ = {s["state"]['v_0']}\n"
             f"t ∈ [{config['t_0']}, {config['t_final']}]")
 
     
