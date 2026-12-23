@@ -96,7 +96,7 @@ int main(int argc, char* argv[])
     function.
     */
     state_out_file.open(output_sim_dir / "state.csv");
-    state_out_file << "t,x,v\n"; // Column headers
+    state_out_file << "t,x,v,E\n"; // Column headers
 
     /*
     Run simulation
