@@ -27,15 +27,15 @@ def simple_spring_errors(results_directory : Path):
         )
 
         # Get the simulation data
-        t, x, v = np.loadtxt(
+        t, x, v, E = np.loadtxt(
             simulation / "state.csv", delimiter=",", skiprows=1, unpack=True
         )
 
         # Simulation parameters
         k = config["system"]["k"]
         m = config["system"]["m"]
-        x_0 = config["system"]["x_0"]
-        v_0 = config["system"]["v_0"]
+        x_0 = config["system"]["state"]["x_0"]
+        v_0 = config["system"]["state"]["v_0"]
 
         # Parameters we need for the exact calculation
         omega = np.sqrt(k / m)
