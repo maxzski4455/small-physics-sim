@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
     state_out_file << "t";//,theta_0,theta_1,omega_0,omega_1,E\n"; 
 
     /*
-    Column Headers n_rods
+    Column Headers of n_rods for csv
     */
     for(int i = 0; i < config_system.at("n_rods").get<int>(); i++)
     {
