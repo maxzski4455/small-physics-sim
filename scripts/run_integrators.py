@@ -5,7 +5,7 @@ import json
 import subprocess
 import shutil
 
-from scripts.spring_analysis import simple_spring_errors
+from spring_analysis import simple_spring_errors
 from plotting_tools.plotting import plot_positional_errors
 
 """
@@ -87,7 +87,13 @@ def main():
 
     # Compile the program
     subprocess.run(
-        ["cmake", "--build", PROJECT_DIRECTORY / "build"],
+        [
+            "cmake",
+            "--build",
+            "build",
+            "-t",
+            "simple_spring_example"
+        ],
         check=True
     )
 
@@ -119,6 +125,7 @@ def main():
             print(f"Running simulation: ")
             print(f"\t Integrator: {config['integrator']}")
             print(f"\t h: {config['h']}")
+            print(config)
             # Feed the config directly to the program and run the simulation
             subprocess.run(
                 [
