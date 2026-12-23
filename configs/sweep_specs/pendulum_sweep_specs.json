@@ -1,5 +1,6 @@
 {
     "base_config_path": "configs/pendulum_config.json",
+    "number_of_runs": 100,
     "number_of_objects": 2,
     "state": {
         "thetas_0": {
