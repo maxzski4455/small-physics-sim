@@ -68,11 +68,14 @@ public:
         }
     Simple_1D_Spring(const nlohmann::json& system_config)
         : System<T>(1,1) // 1 object and 1 dimension
-        , x_0_(system_config.at("x_0"))
-        , v_0_(system_config.at("v_0"))
+        //, x_0_(system_config.at("state").at("x_0"))
+        //, v_0_(system_config.at("state").at("v_0"))
         , k_(system_config.at("k"))
         , m_(system_config.at("m"))
         {
+            nlohmann::json state_config = system_config.at("state");
+            x_0_ = state_config.at("x_0");
+            v_0_ = state_config.at("v_0");
         }
     
     void time_derivative(
@@ -96,9 +99,10 @@ public:
         const nlohmann::json& system_config,
         double t_0) const override
     {
+        nlohmann::json state_config = system_config.at("state");
         State<T> x(1, 2, t_0);
-        x.get_mutable_state() <<   system_config.at("x_0").get<double>(),
-                                    system_config.at("v_0").get<double>();
+        x.get_mutable_state() <<   state_config.at("x_0").get<double>(),
+                                    state_config.at("v_0").get<double>();
         return x;
     }
 
