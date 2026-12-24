@@ -42,3 +42,37 @@ target_link_libraries(
 
 
 
+# Sliding puck executable
+add_executable(
+    puck_example
+    src/examples/puck_example.cpp
+    src/modules/simulator.cpp
+)
+
+target_include_directories(puck_example PRIVATE src/modules)
+
+target_link_libraries(
+    puck_example PRIVATE
+    Eigen3::Eigen
+    nlohmann_json::nlohmann_json
+)
+
+FetchContent_Declare(Catch2
+    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+    GIT_TAG v3.5.4)
+FetchContent_MakeAvailable(Catch2)
+
+enable_testing()
+
+add_executable(
+    tests
+    src/tests/testing_simulator.cpp
+    src/modules/simulator.cpp
+)
+target_include_directories(tests PRIVATE src/modules)
+target_link_libraries(
+    tests PRIVATE 
+    Catch2::Catch2WithMain
+    Eigen3::Eigen nlohmann_json::nlohmann_json
+)
+add_test(NAME simulator_tests COMMAND tests)
