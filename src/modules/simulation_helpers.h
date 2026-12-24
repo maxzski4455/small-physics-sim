@@ -7,7 +7,7 @@
 #include"system.h"
 #include"simple_spring_system.h"
 #include"pendulum_system.h"
-#include"silding_puck_system.h"
+#include"sliding_puck_system.h"
 #include"integrator.h"
 #include"Rk4.h"
 #include"Euler.h"
