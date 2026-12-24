@@ -9,8 +9,8 @@
 
 
 /*
-System is a class that stores keeps track of what objects are in a 
-system.
+The system class describes the dynamics of a given system. It computes the time
+derivative of a given state w.r.t the dynamics of a given system.
 */
 
 
@@ -22,19 +22,18 @@ template<typename T>
 class System
 {
 protected:
-    int n_; // Number of objects
-    int d_; // Number of dimensions
-/*
-Each system will need to keep track of it's objects and what type of 
-forces are applied to it. 
-*/
+    int n_; // Number of variables
+
 public:
     System(int n, int d)
-        : n_(n),
-        d_(d)
+        : n_(n)
         {}
+
     virtual ~System() = default;
 
+    /*
+    Computes time derivative 
+    */
     virtual void time_derivative(
         double t,
         const VectorX<T>& x, 
@@ -42,6 +41,9 @@ public:
     ) const = 0;
 
 
+    /*
+    Initializes a state
+    */
     virtual State<T> initial_state(
         const nlohmann::json& system_config,
         double t_0) const = 0;

@@ -126,9 +126,9 @@ public:
         }
 
         /*
-        Each rod only has 2 quantities we care about. 
+        Initialize the state
         */
-        State<T> x(n, 2, t_0);
+        State<T> x(n, t_0);
         
         for(int i = 0; i < n; i++)
         {

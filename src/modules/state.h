@@ -14,15 +14,13 @@ class State
 
     private:
         /*
-        We expect all state vectors to of the form <q,v>^T where q is the
-        positional segment and v is the velocity segment.
-        t_ is time.
-        n_ is the number of objects in this state.
+        In general we our state vector will keep track of a set of n variables 
+        their derivatives. Our state vector will have a size of 2n.
+        n_ is the number of variables in the state.
         */
         VectorX<T> x_; 
         double t_ = 0;
         int n_;
-        int d_;
 
 
     public:
@@ -31,10 +29,9 @@ class State
         we want to keep track of. 
         The argument d is the number of dimensions that the state has.
         */
-        State(int n, int d, double t_0)
-            : x_(n * d),
+        State(int n, double t_0)
+            : x_(2 * n),
             n_(n),
-            d_(d),
             t_(t_0)
         {
         }
