@@ -7,6 +7,7 @@
 #include"system.h"
 #include"simple_spring_system.h"
 #include"pendulum_system.h"
+#include"silding_puck_system.h"
 #include"integrator.h"
 #include"Rk4.h"
 #include"Euler.h"
@@ -31,6 +32,10 @@ std::unique_ptr<System<double>> make_system(const nlohmann::json& system_config)
     if(system_name == "pendulum")
     {
         return std::make_unique<Pendulum_System<double>>(system_config);
+    }
+    if(system_name == "sliding_puck")
+    {
+        return std::make_unique<Sliding_Puck_System<double>>(system_config);
     }
     throw std::invalid_argument("Unkown system: " + system_name);
 }
