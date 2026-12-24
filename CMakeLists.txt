@@ -13,31 +13,31 @@ include(FetchContent)
 FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
 FetchContent_MakeAvailable(json)
 
+
+# Library for the simulator
+add_library(physics_sim src/core/simulator.cpp)
+target_include_directories(physics_sim PUBLIC src)
+target_link_libraries(
+    simple_spring_example PRIVATE Eigen3::Eigen
+    nlohmann_json::nlohmann_json 
+)
+
 # Spring example executable
 add_executable(
     simple_spring_example
     src/examples/simple_spring_example.cpp
-    src/modules/simulator.cpp
 )
-target_include_directories(simple_spring_example PRIVATE src/modules)
-
 target_link_libraries(
-    simple_spring_example PRIVATE Eigen3::Eigen
-    nlohmann_json::nlohmann_json
+    simple_spring_example PRIVATE physics_sim
 )
 
 # Pendulum executable
 add_executable(
     pendulum_example
     src/examples/pendulum_example.cpp
-    src/modules/simulator.cpp
 )
-target_include_directories(pendulum_example PRIVATE src/modules)
-
 target_link_libraries(
-    pendulum_example PRIVATE
-    Eigen3::Eigen
-    nlohmann_json::nlohmann_json
+    pendulum_example PRIVATE physics_sim
 )
 
 
@@ -46,15 +46,10 @@ target_link_libraries(
 add_executable(
     puck_example
     src/examples/puck_example.cpp
-    src/modules/simulator.cpp
 )
 
-target_include_directories(puck_example PRIVATE src/modules)
-
 target_link_libraries(
-    puck_example PRIVATE
-    Eigen3::Eigen
-    nlohmann_json::nlohmann_json
+    puck_example PRIVATE physics_sim
 )
 
 FetchContent_Declare(Catch2
@@ -67,12 +62,10 @@ enable_testing()
 add_executable(
     tests
     src/tests/testing_simulator.cpp
-    src/modules/simulator.cpp
 )
-target_include_directories(tests PRIVATE src/modules)
 target_link_libraries(
     tests PRIVATE 
+    physics_sim
     Catch2::Catch2WithMain
-    Eigen3::Eigen nlohmann_json::nlohmann_json
 )
 add_test(NAME simulator_tests COMMAND tests)
