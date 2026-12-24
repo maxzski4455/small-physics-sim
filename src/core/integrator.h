@@ -1,6 +1,6 @@
 #pragma once
 
-#include"system.h"
+#include "core/system.h"
 #include<Eigen/Dense>
 /*
 Class used to swap out integrators

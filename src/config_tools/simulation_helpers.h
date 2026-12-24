@@ -4,14 +4,14 @@
 #include<nlohmann/json.hpp>
 #include<string>
 
-#include"system.h"
-#include"simple_spring_system.h"
-#include"pendulum_system.h"
-#include"sliding_puck_system.h"
-#include"integrator.h"
-#include"Rk4.h"
-#include"Euler.h"
-#include"Semi_Implicit_Euler.h"
+#include "core/system.h"
+#include "systems/simple_spring_system.h"
+#include "systems/pendulum_system.h"
+#include "systems/sliding_puck_system.h"
+#include "core/integrator.h"
+#include "integrators/Rk4.h"
+#include "integrators/Euler.h"
+#include "integrators/Semi_Implicit_Euler.h"
 
 
 /*

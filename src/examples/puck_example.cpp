@@ -4,14 +4,14 @@
 #include<nlohmann/json.hpp>
 #include<string>
 
-#include"config_helper.hpp"
-#include"sliding_puck_system.h"
-#include"state.h"
-#include"simulator.h"
-#include"Euler.h"
-#include"Semi_Implicit_Euler.h"
-#include"Rk4.h"
-#include"simulation_helpers.h"
+#include "config_tools/config_helper.hpp"
+#include "systems/sliding_puck_system.h"
+#include "core/state.h"
+#include "core/simulator.h"
+#include "integrators/Euler.h"
+#include "integrators/Semi_Implicit_Euler.h"
+#include "integrators/Rk4.h"
+#include "config_tools/simulation_helpers.h"
 
 
 /*

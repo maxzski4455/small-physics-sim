@@ -1,9 +1,9 @@
 #pragma once
 
 #include<Eigen/Dense>
-#include"integrator.h"
-#include"system.h"
-#include"state.h"
+#include "core/integrator.h"
+#include "core/system.h"
+#include "core/state.h"
 
 /*
 Class to preform Euler integration

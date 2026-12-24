@@ -2,8 +2,8 @@
 
 #include<Eigen/Dense>
 
-#include"system.h"
-#include"state.h"
+#include "core/system.h"
+#include "core/state.h"
 
 template<typename T>
 using VectorX = Eigen::Matrix<T, Eigen::Dynamic, 1>;

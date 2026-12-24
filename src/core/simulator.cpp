@@ -2,12 +2,12 @@
 #include <stdexcept>
 #include<fstream>
 
-#include"state.h"
-#include"system.h"
-#include"test_system.h"
-#include"integrator.h"
-#include"Euler.h"
-#include"simulator.h"
+#include "core/state.h"
+#include "core/system.h"
+#include "systems/test_system.h"
+#include "core/integrator.h"
+#include "integrators/Euler.h"
+#include "core/simulator.h"
 /*
 Runs a simulation
 */

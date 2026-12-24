@@ -4,10 +4,10 @@
 #include<fstream>
 
 
-#include"state.h"
-#include"system.h"
-#include"integrator.h"
-#include"types.h"
+#include "core/state.h"
+#include "core/system.h"
+#include "core/integrator.h"
+#include "core/types.h"
 
 #include<cmath>
 

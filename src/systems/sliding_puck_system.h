@@ -3,9 +3,9 @@
 #include<nlohmann/json.hpp>
 
 #include<Eigen/Dense>
-#include"system.h"
-#include"state.h"
-#include"types.h"
+#include "core/system.h"
+#include "core/state.h"
+#include "core/types.h"
 
 
 /*
@@ -27,7 +27,7 @@ private:
 
 public:
     Sliding_Puck_System(const nlohmann::json& system_config)
-        :   System<T>(1,2), // 1 object two dimensions
+        :   System<T>(1), // 1 variable 
             omega_(system_config.at("omega").get<double>())
     {
     }
@@ -47,7 +47,7 @@ public:
         double ydot = state_variables.at("ydot_0").get<double>();
 
         
-        State<T> x(1, t_0); // 1 variable
+        State<T> x(2, t_0); // 1 variable
 
         /*
         Populate the state  

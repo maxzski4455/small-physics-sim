@@ -4,8 +4,8 @@
 #include<nlohmann/json.hpp>
 
 
-#include "state.h"
-#include "types.h"
+#include "core/state.h"
+#include "core/types.h"
 
 
 /*
@@ -25,7 +25,7 @@ protected:
     int n_; // Number of variables
 
 public:
-    System(int n, int d)
+    System(int n)
         : n_(n)
         {}
 

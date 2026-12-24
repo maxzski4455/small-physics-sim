@@ -4,9 +4,9 @@
 #include<Eigen/Dense>
 #include<nlohmann/json.hpp>
 
-#include"types.h"
-#include"system.h"
-#include"state.h"
+#include "core/types.h"
+#include "core/system.h"
+#include "core/state.h"
 
 
 /*
@@ -59,7 +59,7 @@ private:
 
 public:
     Simple_1D_Spring(T x_0, T v_0, T k, T m)
-        : System<T>(1,1) // 1 object and 1 dimension
+        : System<T>(1) // Number of variables 
         , x_0_(x_0)
         , v_0_(v_0)
         , k_(k)
@@ -67,9 +67,7 @@ public:
         {
         }
     Simple_1D_Spring(const nlohmann::json& system_config)
-        : System<T>(1,1) // 1 object and 1 dimension
-        //, x_0_(system_config.at("state").at("x_0"))
-        //, v_0_(system_config.at("state").at("v_0"))
+        : System<T>(1) // 1 variable 
         , k_(system_config.at("k"))
         , m_(system_config.at("m"))
         {

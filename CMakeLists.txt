@@ -18,7 +18,7 @@ FetchContent_MakeAvailable(json)
 add_library(physics_sim src/core/simulator.cpp)
 target_include_directories(physics_sim PUBLIC src)
 target_link_libraries(
-    simple_spring_example PRIVATE Eigen3::Eigen
+    physics_sim PUBLIC Eigen3::Eigen
     nlohmann_json::nlohmann_json 
 )
 

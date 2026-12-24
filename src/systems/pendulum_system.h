@@ -7,9 +7,9 @@
 #include<stdexcept>
 
 
-#include"system.h"
-#include"state.h"
-#include"types.h"
+#include "core/system.h"
+#include "core/state.h"
+#include "core/types.h"
 /*
 System simulating the dynamics of a double pendulum. We assume we have two rods
 with point masses on the end of each rod. One of the rods is fixed on the end
@@ -69,7 +69,7 @@ private:
 
 public:
     Pendulum_System(const nlohmann::json& system_config)
-        :   System<T>(system_config.at("n_rods").get<int>(), 2), 
+        :   System<T>(system_config.at("n_rods").get<int>()), 
             g_(system_config.at("g").get<double>()),
             masses_(
                 system_config
@@ -117,7 +117,7 @@ public:
                         .at("thetas_0").get<std::vector<double>>();
         auto omegas =   system_quantities
                         .at("omegas_0").get<std::vector<double>>();
-        int n = system_config.at("n_rods").get<int>();
+        int n = system_config.at("n_rods").get<int>(); // Number of variables
 
         if (thetas.size() != n || omegas.size() != n)
         {

@@ -3,10 +3,10 @@
 #include <memory>
 #include <nlohmann/json.hpp>
 
-#include "Rk4.h"
-#include "pendulum_system.h"
-#include "simple_spring_system.h"
-#include "simulator.h"
+#include "integrators/Rk4.h"
+#include "systems/pendulum_system.h"
+#include "systems/simple_spring_system.h"
+#include "core/simulator.h"
 
 // Error in x after running the spring to t = 10
 double spring_error(double h)

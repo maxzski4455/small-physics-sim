@@ -2,8 +2,8 @@
 
 #include<Eigen/Dense>
 
-#include"integrator.h"
-#include"system.h"
+#include "core/integrator.h"
+#include "core/system.h"
 
 
 /*
