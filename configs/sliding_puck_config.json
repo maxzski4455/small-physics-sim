@@ -1,0 +1,18 @@
+{
+    "system": {
+        "name": "sliding_puck",
+        "omega": 10.0,
+        "state": {
+            "x_0": 0.0,
+            "y_0": 0.0,
+            "xdot_0": 0.005,
+            "ydot_0": 0.0
+        }
+    },
+    "integrator": "rk4",
+    "h": 0.001,
+    "t_0": 0.0,
+    "t_final": 10.0,
+    "output_directory": "output/rotational/"
+    
+}
