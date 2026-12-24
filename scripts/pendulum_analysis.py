@@ -18,7 +18,7 @@ def main():
     parser.add_argument(
         "--quantity",
         type= str,
-        help="base config, e.g. configs/simple_spring_config.json"
+        help="Quantity to be plotted"
     )
     args = parser.parse_args()
 
