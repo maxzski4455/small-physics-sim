@@ -7,7 +7,7 @@
 #include<string>
 
 #include"config_helper.hpp"
-#include"silding_puck_system.h"
+#include"sliding_puck_system.h"
 #include"state.h"
 #include"simulator.h"
 #include"Euler.h"
