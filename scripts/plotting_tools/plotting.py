@@ -4,6 +4,7 @@ import string
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
+import argparse
 from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter, NullLocator
 
 
@@ -124,3 +125,98 @@ def plot_quantity_vs_time(
         plt.show()
     else:
         plt.close(fig)
+
+def plot_quantities(
+    data_path: Path,
+    x: str,
+    y: str,
+    display_fig: bool = True 
+):
+    fig_dir = data_path.parent 
+    sim_data = pd.read_csv(
+        data_path
+    )
+    print(sim_data.columns)
+
+    print(sim_data.x)
+    print(sim_data.y)
+    # Currently not very robust but that is okay.
+    fig, ax = plt.subplots(figsize=(9,5))
+
+    ax.plot(sim_data.x, sim_data.y)
+
+    ax.set_title(f'{y} vs {x} over simulation duration')
+
+    ax.set_xlabel(x)
+    ax.set_ylabel(y)
+
+    ax.grid(True)
+
+
+    fig_dir.mkdir(parents=True, exist_ok=True)
+
+    fig.subplots_adjust(right=0.75)   # axes use the left 75% of the figure
+    fig.savefig(fig_dir / f'{y}_vs_{x}_fig.png',
+                dpi=200, bbox_inches="tight")
+
+    #if display_fig:
+    plt.show()
+    #else:
+    #    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    # The config_path will be the base config for the simulation
+    parser.add_argument(
+        "--config_path",
+        type=Path,
+        help="base config, e.g. configs/simple_spring_config.json"
+    )
+
+    # The config_path will be the base config for the simulation
+    parser.add_argument(
+        "--quantity",
+        type= str,
+        help="Quantity to be plotted"
+    )
+    
+    parser.add_argument(
+        "--data_path",
+        type=str,
+        help="Path to the data, i.e. output/state.csv"
+    )
+
+    parser.add_argument(
+        "--x",
+        type=str,
+        help="Variable to be plotted along the x-axis"
+    )
+
+    parser.add_argument(
+        "--y",
+        type=str,
+        help="Variable to be plotted along the y-axis"
+    )
+
+    
+    args = parser.parse_args()
+
+    
+
+    if args.config_path and args.quantity: 
+        # Read base config
+        config = json.loads(
+            (args.config_path / "config.json").read_text()
+        )
+
+        plot_quantity_vs_time(config, args.quantity)
+
+    if args.data_path and args.x and args.y:
+        plot_quantities(Path(args.data_path), args.x, args.y, True)
+
+
+
+if __name__ == "__main__":
+    main()
